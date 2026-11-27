@@ -5,7 +5,7 @@
 // also used for the Apple touch icon and link previews). README.md → "Make it yours" lists every step.
 
 // Canonical production URL — change this when you deploy your own copy.
-const productionUrl = "https://demo.dashral.com"
+const productionUrl = "http://localhost:3000"
 
 function resolveSiteUrl() {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
@@ -15,8 +15,7 @@ function resolveSiteUrl() {
 }
 
 /** The Dashral website: component docs, guides and the shadcn registry (dashral.com). */
-const websiteUrl =
-  process.env.NEXT_PUBLIC_WEBSITE_URL || "https://dashral.com"
+const websiteUrl = "http://localhost:3000"
 
 /**
  * Dashral, the template this app is built on (messages/ write its name as {dashral}). While `show` is on, the app
@@ -26,16 +25,15 @@ const websiteUrl =
  */
 export const dashral = {
   name: "Dashral",
-  show: process.env.NEXT_PUBLIC_DASHRAL_LINKS !== "false",
-  author: { name: "Hasral Gana", url: "https://github.com/hasral" },
+  show: false,
+  author: { name: "Béjaïa Logistique" },
   links: {
     demo: productionUrl,
     website: websiteUrl,
-    components: `${websiteUrl}/components`,
-    docs: `${websiteUrl}/docs`,
-    github: "https://github.com/hasral/dashral",
-    // Dashral Pro: plans and the waitlist, on the website.
-    pro: `${websiteUrl}/pricing`,
+    components: websiteUrl,
+    docs: websiteUrl,
+    github: websiteUrl,
+    pro: websiteUrl,
   },
 }
 
@@ -55,26 +53,23 @@ type SiteConfig = {
   statusUrl?: string
 }
 
-const name = "Dashral"
+const name = "Béjaïa Logistique"
 
 export const siteConfig: SiteConfig = {
   name,
-  tagline: "Free Next.js Admin Dashboard",
-  title: `${name} — Free Next.js Admin Dashboard Template`,
+  tagline: "Plateforme digitale interne",
+  title: `${name} — Plateforme digitale interne`,
   description:
-    "Free & open-source admin dashboard template built with Next.js, React, TypeScript and Tailwind CSS.",
+    "Plateforme digitale interne de démonstration pour la gestion des collaborateurs, formations, documents et opérations.",
   url: resolveSiteUrl(),
   keywords: [
-    "Next.js dashboard",
-    "admin dashboard template",
-    "React admin",
-    "Tailwind CSS dashboard",
-    "shadcn/ui",
-    "TypeScript dashboard",
-    "open source dashboard",
+    "Béjaïa Logistique",
+    "gestion collaborateurs",
+    "formation",
+    "onboarding",
+    "documents",
+    "maintenance",
   ],
   // Dashral's own while the app points to it, and none once it doesn't: put yours here.
-  author: dashral.show ? dashral.author : undefined,
-  supportUrl: dashral.show ? `${dashral.links.github}/issues` : undefined,
-  statusUrl: dashral.show ? dashral.links.github : undefined,
+  author: dashral.author,
 }

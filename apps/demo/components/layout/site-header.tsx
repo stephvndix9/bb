@@ -9,9 +9,6 @@ import { LanguageSwitcher } from "./language-switcher"
 import { MobileNav } from "./mobile-nav"
 import { Notifications } from "./notifications"
 import { SearchCommand } from "./search-command"
-// @dashral-if switcher
-import { TemplateSwitcher } from "./template-switcher"
-// @dashral-end
 import { UserNav } from "./user-nav"
 
 export function SiteHeader() {

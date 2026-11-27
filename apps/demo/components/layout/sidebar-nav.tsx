@@ -255,9 +255,10 @@ export function SidebarNav({
       <div className="flex h-16 shrink-0 items-center gap-2.5 pe-3 ps-5 collapsed:justify-center collapsed:px-0">
         {/* Expanded: logo and name, with the minimize button at the end */}
         <Link href={home} onClick={onNavigate} className="flex min-w-0 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50 collapsed:hidden">
-          <Logo className="size-7 shrink-0" />
-          <span className="text-lg font-semibold tracking-tight">{siteConfig.name}</span>
-          {dashral.show && <FreeTag label={t("free")} />}
+          <span className="flex h-9 w-44 shrink-0 items-center">
+            <img src="/BL_primary.png" alt="Béjaïa Logistique" className="h-full w-full object-contain object-left dark:hidden" />
+            <img src="/BL_secondary.png" alt="" aria-hidden className="hidden h-full w-full object-contain object-left dark:block" />
+          </span>
         </Link>
         {desktop && (
           <Tooltip

@@ -1,34 +1,22 @@
 import {
   Activity,
-  BarChart3,
   Blocks,
-  Boxes,
   CalendarDays,
   ChartPie,
+  ClipboardCheck,
   CreditCard,
-  FileWarning,
-  FolderKanban,
-  FolderOpen,
-  Headset,
-  KanbanSquare,
+  FileText,
+  GraduationCap,
   KeyRound,
-  Landmark,
   LayoutDashboard,
-  LogIn,
-  MessageSquare,
-  MonitorDot,
-  Network,
   Receipt,
-  Rocket,
   Settings,
-  ShieldCheck,
-  ShoppingCart,
-  Sparkles,
   Tag,
   UserCog,
   UserPlus,
   Users,
   UsersRound,
+  Wrench,
   type LucideIcon,
 } from "lucide-react"
 
@@ -55,55 +43,27 @@ export type NavGroup = {
 }
 
 // @dashral-if classic
-const errorPages: NavItem = {
-  title: "errorPages",
-  href: "/errors",
-  icon: FileWarning,
-  children: [
-    { title: "notFound", href: "/errors/404" },
-    { title: "serverError", href: "/errors/500" },
-    { title: "maintenance", href: "/errors/maintenance" },
-  ],
-}
-
-/** Classic's menu. */
+/** Classic's menu adapted for Béjaïa Logistique. */
 export const navGroups: NavGroup[] = [
   {
-    label: "dashboards",
+    label: "administration",
     items: [
       { title: "overview", href: "/", icon: LayoutDashboard },
-      { title: "finance", href: "/finance", icon: Landmark },
-      { title: "projects", href: "/projects", icon: FolderKanban },
-      { title: "support", href: "/support", icon: Headset },
-      { title: "inventory", href: "/inventory", icon: Boxes },
-      { title: "monitoring", href: "/monitoring", icon: MonitorDot },
-      { title: "analytics", href: "/pro/analytics", icon: BarChart3, pro: true },
-      { title: "services", href: "/pro/services", icon: Network, pro: true },
-      { title: "ecommerce", href: "/pro/ecommerce", icon: ShoppingCart, pro: true },
-      { title: "crm", href: "/pro/crm", icon: Users, pro: true },
+      { title: "collaborators", href: "/projects", icon: Users },
+      { title: "training", href: "/finance", icon: GraduationCap },
+      { title: "onboarding", href: "/getting-started", icon: ClipboardCheck },
+      { title: "documents", href: "/files", icon: FileText },
+      { title: "maintenance", href: "/inventory", icon: Wrench },
+      { title: "calendar", href: "/monitoring", icon: CalendarDays },
     ],
   },
   {
-    label: "apps",
-    items: [
-      { title: "files", href: "/files", icon: FolderOpen },
-      { title: "assistant", href: "/assistant", icon: Sparkles },
-      { title: "kanban", href: "/pro/kanban", icon: KanbanSquare, pro: true },
-      { title: "calendar", href: "/pro/calendar", icon: CalendarDays, pro: true },
-      { title: "chat", href: "/pro/chat", icon: MessageSquare, pro: true },
-    ],
+    label: "collaborator",
+    items: [{ title: "collaboratorSpace", href: "/support", icon: UserPlus }],
   },
   {
     label: "pages",
-    items: [
-      { title: "gettingStarted", href: "/getting-started", icon: Rocket },
-      { title: "settings", href: "/settings", icon: Settings },
-      { title: "pricing", href: "/pricing", icon: Tag },
-      { title: "signIn", href: "/login", icon: LogIn },
-      { title: "signUp", href: "/register", icon: UserPlus },
-      { title: "twoFactor", href: "/two-factor", icon: ShieldCheck },
-      errorPages,
-    ],
+    items: [{ title: "settings", href: "/settings", icon: Settings }],
   },
 ]
 
